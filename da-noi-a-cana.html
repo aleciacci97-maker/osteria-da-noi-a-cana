@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Da Noi a Cana – Osteria toscana a Cana, Roccalbegna (GR). Cucina maremmana, pizza, musica live. / Toskanische Osteria in Cana, Roccalbegna (GR). Maremma-Küche, Pizza, Live-Musik.">
+    <title>Da Noi a Cana – Osteria Toscana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --siena:       #c8622a;
+            --siena-dark:  #9e4a1e;
+            --siena-light: #d9804e;
+            --gold:        #c9a055;
+            --gold-light:  #debb7a;
+            --cream:       #f0e6d0;
+            --cream-muted: rgba(240,230,208,0.65);
+            --bg:          #16100a;
+            --bg-2:        #1e1610;
+            --bg-3:        #261d14;
+            --bg-card:     #2a2018;
+            --olive:       #7a8a55;
+            --border:      rgba(201,160,85,0.22);
+            --shadow:      rgba(0,0,0,0.55);
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        html { scroll-behavior: smooth; font-size: 120%; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--bg);
+            color: var(--cream);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        h1,h2,h3,h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .script { font-family: 'Great Vibes', cursive; color: var(--gold); font-weight:400; }
+
+        img { display:block; width:100%; height:100%; object-fit:cover; }
+
+        /* ── LANGUAGE TOGGLE ── */
+        .navbar-end {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .lang-toggle {
+            display: flex;
+            gap: 0.2rem;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 0.2rem 0.3rem;
+            flex-shrink: 0;
+        }
+        .lang-btn {
+            background: none;
+            border: none;
+            color: var(--cream-muted);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 0.2rem 0.5rem;
+            font-family: 'Lato', sans-serif;
+            transition: color 0.3s;
+        }
+        .lang-btn.active { color: var(--gold); border-bottom: 1px solid var(--gold); }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.4rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(22,16,10,0.97);
+            border-bottom: 1px solid var(--border);
+            padding: 0.9rem 3rem;
+            backdrop-filter: blur(12px);
+        }
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--cream);
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            transition: color 0.3s;
+        }
+        .logo .script { font-size: 2rem; }
+        .logo:hover { color: var(--gold); }
+
+        .nav-links { display:flex; list-style:none; gap:2.5rem; }
+        .nav-links a {
+            color: var(--cream-muted);
+            text-decoration: none;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-weight: 400;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content:''; position:absolute; bottom:-5px; left:0;
+            width:0; height:1px; background:var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width:100%; }
+
+        .menu-toggle {
+            display:none; background:none; border:none;
+            color:var(--cream); font-size:1.5rem; cursor:pointer;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            position: relative;
+            background:
+                linear-gradient(to bottom, rgba(22,16,10,0.3) 0%, rgba(22,16,10,0.7) 60%, var(--bg) 100%),
+                url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            padding: 2rem;
+        }
+        .hero-content { max-width: 820px; animation: fadeUp 1.4s ease-out; }
+        .hero-label {
+            font-size: 0.75rem; letter-spacing: 0.45em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 1.2rem; font-weight:300;
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            color: var(--cream);
+        }
+        .hero h1 .script { display:block; font-size: clamp(2.5rem,5vw,4.5rem); color:var(--gold); margin-bottom:-0.3rem; }
+        .hero-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--cream-muted);
+            margin-bottom: 2.8rem;
+            max-width: 600px;
+            margin-left: auto; margin-right: auto;
+        }
+        .hero-badges {
+            display: flex; justify-content:center; gap:2.5rem;
+            margin-bottom: 2.8rem; flex-wrap:wrap;
+        }
+        .hero-badge {
+            font-size: 0.72rem; letter-spacing:0.25em; text-transform:uppercase;
+            color: var(--cream-muted); display:flex; align-items:center; gap:0.5rem;
+        }
+        .hero-badge::before { content:'✦'; color:var(--gold); }
+
+        .btn {
+            display: inline-block; padding: 1rem 2.8rem;
+            text-decoration: none; font-size: 0.78rem;
+            letter-spacing: 0.22em; text-transform: uppercase;
+            font-weight: 700; transition: all 0.35s ease;
+            border: 1px solid; cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-primary { background:var(--siena); color:var(--cream); border-color:var(--siena); }
+        .btn-primary:hover {
+            background:var(--siena-dark); border-color:var(--siena-dark);
+            transform:translateY(-2px); box-shadow:0 12px 30px rgba(200,98,42,0.4);
+        }
+        .btn-outline { background:transparent; color:var(--cream); border-color:rgba(240,230,208,0.45); margin-left:1rem; }
+        .btn-outline:hover { background:rgba(240,230,208,0.08); border-color:var(--gold); color:var(--gold); }
+
+        .scroll-indicator {
+            position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+            font-size:0.68rem; letter-spacing:0.35em; text-transform:uppercase;
+            color:var(--cream-muted); animation: bounceY 2.5s infinite;
+        }
+        .scroll-indicator::after {
+            content:''; display:block; width:1px; height:40px;
+            background:linear-gradient(to bottom, var(--gold), transparent);
+            margin:0.8rem auto 0;
+        }
+
+        /* ── SECTION BASE ── */
+        section { padding: 7rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-head { text-align:center; margin-bottom:5rem; }
+        .section-pre {
+            font-family:'Great Vibes',cursive; color:var(--gold);
+            font-size:2.2rem; line-height:1; margin-bottom:0.5rem;
+        }
+        .section-title {
+            font-size: clamp(2rem,4vw,3rem);
+            color: var(--cream);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 1.4rem;
+        }
+        .section-title::after {
+            content:''; position:absolute; bottom:0; left:50%;
+            transform:translateX(-50%); width:55px; height:1px;
+            background:linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+        .section-sub {
+            margin-top:1.4rem; color:var(--cream-muted);
+            font-family:'Cormorant Garamond',serif; font-style:italic;
+            font-size:1.15rem; max-width:580px;
+            margin-left:auto; margin-right:auto;
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            width:100%; height:1px;
+            background:linear-gradient(to right, transparent, var(--border), transparent);
+            margin:0;
+        }
+
+        /* ── STORIA / ÜBER UNS ── */
+        .storia { background: var(--bg-2); }
+        .storia-grid {
+            display:grid; grid-template-columns:1fr;
+            gap:3rem; align-items:center;
+            max-width: 800px; margin: 0 auto;
+        }
+        .storia-img {
+            position:relative; height:560px; overflow:hidden;
+            box-shadow: 0 25px 60px var(--shadow);
+        }
+        .storia-img::before {
+            content:''; position:absolute;
+            top:-18px; left:-18px; right:18px; bottom:18px;
+            border:1px solid var(--gold); z-index:-1; pointer-events:none;
+        }
+        .storia-img img { transition: transform 0.9s ease; }
+        .storia-img:hover img { transform:scale(1.04); }
+
+        .storia-text > span {
+            display:block; font-size:0.72rem; letter-spacing:0.3em;
+            text-transform:uppercase; color:var(--siena); margin-bottom:0.8rem;
+            font-weight:700;
+        }
+        .storia-text h2 { font-size:2.6rem; margin-bottom:1.6rem; line-height:1.15; }
+        .storia-text p { color:var(--cream-muted); font-size:1rem; line-height:1.85; margin-bottom:1.1rem; }
+        .storia-pillars { display:flex; gap:2.5rem; margin-top:2.2rem; }
+        .storia-pillar { text-align:center; }
+        .storia-pillar-num {
+            font-family:'Cormorant Garamond',serif; font-size:2.8rem;
+            color:var(--gold); line-height:1; font-weight:700;
+        }
+        .storia-pillar-lbl {
+            font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase;
+            color:var(--cream-muted); margin-top:0.3rem;
+        }
+        .owners-sig { margin-top:2rem; }
+        .owners-sig .script { font-size:2.2rem; color:var(--siena); }
+        .owners-sig-lbl {
+            font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase;
+            color:var(--cream-muted); margin-top:0.2rem;
+        }
+
+        /* ── SALE ── */
+        .sale-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; margin-top:3rem; }
+        .sale-card {
+            position:relative; height:320px; overflow:hidden;
+            border:1px solid var(--border);
+        }
+        .sale-card img { transition:transform 0.8s ease; }
+        .sale-card:hover img { transform:scale(1.06); }
+        .sale-overlay {
+            position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(22,16,10,0.9) 0%, transparent 60%);
+            display:flex; flex-direction:column; justify-content:flex-end;
+            padding:1.8rem;
+        }
+        .sale-overlay h3 { font-family:'Great Vibes',cursive; font-size:2rem; color:var(--gold); }
+        .sale-overlay p { font-size:0.85rem; color:var(--cream-muted); margin-top:0.3rem; }
+
+        /* ── MENU ── */
+        .menu-section { background:var(--bg); }
+        .menu-tabs {
+            display:flex; justify-content:center; gap:0.8rem;
+            margin-bottom:4rem; flex-wrap:wrap;
+        }
+        .menu-tab {
+            background:none; border:1px solid var(--border);
+            color:var(--cream-muted); padding:0.65rem 1.8rem;
+            font-size:0.74rem; letter-spacing:0.2em; text-transform:uppercase;
+            cursor:pointer; transition:all 0.3s; font-family:inherit;
+        }
+        .menu-tab:hover { border-color:var(--siena); color:var(--siena); }
+        .menu-tab.active { background:var(--siena); border-color:var(--siena); color:var(--cream); }
+
+        .menu-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2.5rem 5rem; }
+        .menu-cat { display:none; }
+        .menu-cat.active { display:contents; }
+
+        .menu-item { padding-bottom:1.5rem; border-bottom:1px solid var(--border); }
+        .menu-item-head { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:0.4rem; }
+        .menu-item-name {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.35rem; font-weight:600; color:var(--cream); flex:1;
+        }
+        .menu-item-price { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:700; color:var(--gold); white-space:nowrap; }
+        .menu-item-desc { font-size:0.9rem; color:var(--cream-muted); font-style:italic; line-height:1.6; }
+        .menu-badge {
+            display:inline-block; font-size:0.65rem; letter-spacing:0.2em;
+            text-transform:uppercase; color:var(--olive); font-style:normal;
+            font-weight:700; margin-left:0.4rem;
+        }
+        .menu-note { grid-column:1/-1; text-align:center; margin-top:1rem; font-size:0.85rem; color:var(--cream-muted); font-style:italic; }
+
+        /* ── EVENTI ── */
+        .eventi { background:var(--bg-2); }
+        .eventi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+        .evento-card {
+            background:var(--bg-card); border:1px solid var(--border);
+            padding:2.5rem 2rem; text-align:center; position:relative;
+            transition:transform 0.35s, box-shadow 0.35s;
+        }
+        .evento-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px var(--shadow); }
+        .evento-icon { font-size:2.5rem; margin-bottom:1.2rem; display:block; }
+        .evento-title {
+            font-family:'Cormorant Garamond',serif; font-size:1.5rem;
+            color:var(--cream); margin-bottom:0.8rem;
+        }
+        .evento-when {
+            font-size:0.72rem; letter-spacing:0.25em; text-transform:uppercase;
+            color:var(--gold); margin-bottom:0.8rem; display:block;
+        }
+        .evento-desc { font-size:0.9rem; color:var(--cream-muted); line-height:1.7; }
+        .evento-card::before {
+            content:''; position:absolute; top:0; left:50%;
+            transform:translateX(-50%); width:40px; height:2px;
+            background:var(--siena);
+        }
+
+        /* ── ORARI ── */
+        .orari { background:var(--bg-3); }
+        .orari-inner {
+            display:grid; grid-template-columns:1fr 1fr;
+            gap:5rem; align-items:start;
+        }
+        .orari-table { width:100%; border-collapse:collapse; }
+        .orari-table tr { border-bottom:1px solid var(--border); }
+        .orari-table tr:last-child { border-bottom:none; }
+        .orari-table td { padding:0.9rem 0; font-family:'Cormorant Garamond',serif; font-size:1.1rem; }
+        .orari-table td:first-child { color:var(--cream-muted); }
+        .orari-table td:last-child { text-align:right; color:var(--gold); }
+        .orari-table tr.closed td { color:rgba(240,230,208,0.3); }
+        .orari-table tr.closed td:last-child { color:rgba(240,230,208,0.3); }
+        .orari-features { margin-top:2.5rem; display:flex; flex-direction:column; gap:0.9rem; }
+        .orari-feature {
+            display:flex; align-items:center; gap:1rem;
+            font-size:0.9rem; color:var(--cream-muted);
+        }
+        .orari-feature::before { content:'✦'; color:var(--gold); font-size:0.7rem; flex-shrink:0; }
+        .orari-img { position:relative; height:480px; overflow:hidden; border:1px solid var(--border); }
+
+        /* ── BIRRE ── */
+        .birre { background:var(--bg); }
+        .birre-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+        .birra-card {
+            background:var(--bg-card); border:1px solid var(--border);
+            padding:2rem 1.5rem; text-align:center;
+            transition:border-color 0.3s;
+        }
+        .birra-card:hover { border-color:var(--gold); }
+        .birra-name { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--cream); margin-bottom:0.5rem; }
+        .birra-style { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:0.8rem; display:block; }
+        .birra-desc { font-size:0.88rem; color:var(--cream-muted); font-style:italic; line-height:1.6; }
+        .birra-price { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--siena); margin-top:1rem; font-weight:700; }
+
+        /* ── CONTATTI ── */
+        .contatti { background:var(--bg-2); }
+        .contatti-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+        .contatti-info { display:flex; flex-direction:column; gap:2.2rem; }
+        .contatto-item { display:flex; gap:1.5rem; align-items:flex-start; }
+        .contatto-icon {
+            width:48px; height:48px; border:1px solid var(--gold);
+            border-radius:50%; display:flex; align-items:center; justify-content:center;
+            flex-shrink:0; color:var(--gold); font-size:1.1rem;
+        }
+        .contatto-label {
+            font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase;
+            color:var(--gold); margin-bottom:0.4rem; font-weight:700;
+            font-family:'Lato',sans-serif;
+        }
+        .contatto-value { font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--cream); line-height:1.5; }
+        .contatto-value a { color:var(--cream); text-decoration:none; transition:color 0.3s; }
+        .contatto-value a:hover { color:var(--gold); }
+
+        .contatti-form { background:rgba(240,230,208,0.04); border:1px solid var(--border); padding:3rem; }
+        .contatti-form h3 { font-size:1.8rem; color:var(--cream); margin-bottom:1.8rem; }
+        .form-group { margin-bottom:1.1rem; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width:100%; padding:0.85rem 1rem;
+            background:transparent; border:1px solid rgba(240,230,208,0.18);
+            color:var(--cream); font-family:inherit; font-size:0.92rem;
+            transition:border-color 0.3s; outline:none;
+            -webkit-appearance:none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus { border-color:var(--gold); }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color:rgba(240,230,208,0.35); }
+        .form-group select option { background:var(--bg-2); color:var(--cream); }
+        .contatti-form .btn { width:100%; margin-top:0.5rem; }
+        .form-ok {
+            display:none; padding:1rem; text-align:center; margin-top:1rem;
+            background:rgba(122,138,85,0.15); border:1px solid var(--olive);
+            font-size:0.9rem; color:var(--cream);
+        }
+        .form-ok.show { display:block; animation:fadeIn 0.5s ease; }
+
+        /* ── MAP ── */
+        .map-wrap { margin-top:3rem; }
+        .map-embed {
+            width:100%; height:350px; border:0; filter:grayscale(30%) contrast(1.1);
+            border:1px solid var(--border);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background:#0e0a06; color:rgba(240,230,208,0.45);
+            padding:3rem 2rem; text-align:center;
+            border-top:1px solid var(--border);
+        }
+        footer .script { font-size:2rem; display:block; margin-bottom:0.6rem; color:var(--gold); }
+        footer p { font-size:0.8rem; letter-spacing:0.05em; line-height:2; }
+        footer a { color:rgba(240,230,208,0.45); text-decoration:none; transition:color 0.3s; }
+        footer a:hover { color:var(--gold); }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        @keyframes bounceY {
+            0%,100%{transform:translateX(-50%) translateY(0)}
+            50%{transform:translateX(-50%) translateY(-10px)}
+        }
+        .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.9s ease, transform 0.9s ease; }
+        .reveal.vis { opacity:1; transform:translateY(0); }
+        .reveal-delay-1 { transition-delay:0.15s; }
+        .reveal-delay-2 { transition-delay:0.3s; }
+        .reveal-delay-3 { transition-delay:0.45s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width:960px) {
+            .navbar { padding:1rem 1.5rem; }
+            .navbar.scrolled { padding:0.8rem 1.5rem; }
+            .menu-toggle { display:block; }
+            .nav-links {
+                position:fixed; top:0; right:-100%; width:75%; max-width:320px;
+                height:100vh; background:var(--bg-2);
+                flex-direction:column; justify-content:center; align-items:center;
+                gap:2rem; transition:right 0.4s ease;
+                border-left:1px solid var(--border);
+            }
+            .nav-links.open { right:0; }
+            .nav-links a { font-size:0.95rem; }
+            .navbar-end { gap:0.8rem; }
+            section { padding:5rem 1.5rem; }
+            .storia-grid, .orari-inner, .contatti-grid { grid-template-columns:1fr; gap:3rem; }
+            .orari-img { height:380px; }
+            .menu-grid { grid-template-columns:1fr; gap:2rem; }
+            .eventi-grid { grid-template-columns:1fr; gap:1.5rem; }
+            .birre-grid { grid-template-columns:1fr 1fr; }
+            .hero h1 { font-size:3rem; }
+            .btn-outline { margin-left:0; margin-top:1rem; }
+            .contatti-form { padding:2rem 1.5rem; }
+            .form-row { grid-template-columns:1fr; }
+            .storia-pillars { flex-wrap:wrap; gap:1.5rem; }
+        }
+        @media (max-width:580px) {
+            .birre-grid { grid-template-columns:1fr; }
+            .hero-badges { gap:1.2rem; flex-direction:column; align-items:center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar" id="navbar">
+    <a href="#hero" class="logo"><span class="script">Da Noi</span> a Cana</a>
+    <div class="navbar-end">
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#storia"   data-it="Chi Siamo"   data-de="Über Uns">Chi Siamo</a></li>
+            <li><a href="#menu"     data-it="Menu"         data-de="Speisekarte">Menu</a></li>
+            <li><a href="#eventi"   data-it="Eventi"       data-de="Events">Eventi</a></li>
+            <li><a href="#orari"    data-it="Orari"        data-de="Öffnungszeiten">Orari</a></li>
+            <li><a href="#contatti" data-it="Contatti"     data-de="Kontakt">Contatti</a></li>
+        </ul>
+        <div class="lang-toggle">
+            <button class="lang-btn active" data-lang="it" onclick="setLang('it')">IT</button>
+            <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+        </div>
+    </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <p class="hero-label" data-it="Osteria · Cana, Toscana · Dal cuore della Maremma" data-de="Osteria · Cana, Toskana · Aus dem Herzen der Maremma">Osteria · Cana, Toscana · Dal cuore della Maremma</p>
+        <h1>
+            <span class="script">Da Noi</span>
+            a Cana
+        </h1>
+        <p class="hero-sub" data-it="Cucina maremmana autentica, pizza e birre bavaresi d'eccellenza, tra le colline di Roccalbegna e la Val d'Albegna, nel cuore della Maremma." data-de="Authentische Maremma-Küche, Pizza und erstklassige bayerische Biere, zwischen den Hügeln von Roccalbegna und dem Val d'Albegna, im Herzen der Maremma.">
+            Cucina maremmana autentica, pizza e birre bavaresi d'eccellenza,
+            tra le colline di Roccalbegna e la Val d'Albegna, nel cuore della Maremma.
+        </p>
+        <div class="hero-badges">
+            <span class="hero-badge" data-it="Musica Live" data-de="Live-Musik">Musica Live</span>
+            <span class="hero-badge" data-it="Vista Panoramica" data-de="Panoramablick">Vista Panoramica</span>
+            <span class="hero-badge" data-it="Birre Bavaresi" data-de="Bayerische Biere">Birre Bavaresi</span>
+            <span class="hero-badge" data-it="Cucina Tipica" data-de="Typische Küche">Cucina Tipica</span>
+        </div>
+        <a href="#contatti" class="btn btn-primary" data-it="Prenota un Tavolo" data-de="Tisch Reservieren">Prenota un Tavolo</a>
+        <a href="#menu"     class="btn btn-outline"  data-it="Scopri il Menu"   data-de="Zur Speisekarte">Scopri il Menu</a>
+    </div>
+    <div class="scroll-indicator" data-it="Scorri" data-de="Scrollen">Scorri</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── STORIA ── -->
+<section class="storia" id="storia">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="section-pre" data-it="La nostra storia" data-de="Unsere Geschichte">La nostra storia</p>
+            <h2 class="section-title" data-it="Chi Siamo" data-de="Über Uns">Chi Siamo</h2>
+            <p class="section-sub" data-it="Un'osteria di cuore nel cuore della Toscana più vera" data-de="Eine herzliche Osteria im Herzen des echten Toskana">Un'osteria di cuore nel cuore della Toscana più vera</p>
+        </div>
+
+        <div class="storia-grid">
+            <div class="storia-text reveal">
+                <span data-it="La nostra filosofia" data-de="Unsere Philosophie">La nostra filosofia</span>
+                <h2 data-it="Helmut & Yvonne vi danno il benvenuto" data-de="Helmut & Yvonne heißen Sie willkommen">Helmut & Yvonne vi danno il benvenuto</h2>
+                <p data-it="Nel piccolo borgo di Cana, tra le colline di Roccalbegna e la Val d'Albegna, abbiamo creato un luogo dove il tempo rallenta e il piacere della tavola torna protagonista. La nostra cucina nasce dalla terra: prodotti del territorio maremmano, stagionalità rispettata e ricette tramandate." data-de="Im kleinen Dorf Cana, zwischen den Hügeln von Roccalbegna und dem Val d'Albegna, haben wir einen Ort geschaffen, wo die Zeit langsamer wird und der Genuss am Tisch wieder im Mittelpunkt steht. Unsere Küche kommt aus der Erde: maremmische Produkte, respektierte Saisonalität und überlieferte Rezepte.">
+                    Nel piccolo borgo di Cana, tra le colline di Roccalbegna e la Val d'Albegna, abbiamo creato un luogo dove il tempo rallenta e il piacere della tavola torna protagonista. La nostra cucina nasce dalla terra: prodotti del territorio maremmano, stagionalità rispettata e ricette tramandate.
+                </p>
+                <p data-it="Dalla nostra terrazza panoramica al calore della sala, ogni angolo racconta una storia. E la sera, la musica live completa l'atmosfera di un posto unico nella Toscana autentica." data-de="Von unserer Panoramaterrasse bis zur Wärme des Saales erzählt jeder Winkel eine Geschichte. Und am Abend ergänzt Livemusik die Atmosphäre dieses einzigartigen Ortes im echten Toskana.">
+                    Dalla nostra terrazza panoramica al calore della sala, ogni angolo racconta una storia. E la sera, la musica live completa l'atmosfera di un posto unico nella Toscana autentica.
+                </p>
+                <div class="storia-pillars">
+                    <div class="storia-pillar">
+                        <div class="storia-pillar-num">318+</div>
+                        <div class="storia-pillar-lbl" data-it="Recensioni" data-de="Bewertungen">Recensioni</div>
+                    </div>
+                    <div class="storia-pillar">
+                        <div class="storia-pillar-num">4.6★</div>
+                        <div class="storia-pillar-lbl" data-it="TripAdvisor" data-de="TripAdvisor">TripAdvisor</div>
+                    </div>
+                    <div class="storia-pillar">
+                        <div class="storia-pillar-num">#1</div>
+                        <div class="storia-pillar-lbl" data-it="Ristorante a Cana" data-de="Restaurant in Cana">Ristorante a Cana</div>
+                    </div>
+                </div>
+                <div class="owners-sig">
+                    <span class="script">Helmut &amp; Yvonne</span>
+                    <p class="owners-sig-lbl" data-it="I vostri ospiti" data-de="Ihre Gastgeber">I vostri ospiti</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── MENU ── -->
+<section class="menu-section" id="menu">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="section-pre" data-it="La nostra cucina" data-de="Unsere Küche">La nostra cucina</p>
+            <h2 class="section-title" data-it="La Carta" data-de="Die Speisekarte">La Carta</h2>
+            <p class="section-sub" data-it="Ogni piatto racconta il territorio: ingredienti freschi, stagionali, dalla Maremma alla tavola" data-de="Jedes Gericht erzählt von der Region: frische, saisonale Zutaten von der Maremma auf den Tisch">Ogni piatto racconta il territorio: ingredienti freschi, stagionali, dalla Maremma alla tavola</p>
+        </div>
+
+        <div class="menu-tabs reveal">
+            <button class="menu-tab active" data-cat="antipasti" data-it="Antipasti" data-de="Vorspeisen">Antipasti</button>
+            <button class="menu-tab" data-cat="pizza"    data-it="Pizza"     data-de="Pizza">Pizza</button>
+            <button class="menu-tab" data-cat="primi"    data-it="Primi"     data-de="Erste Gänge">Primi</button>
+            <button class="menu-tab" data-cat="secondi"  data-it="Secondi"   data-de="Zweite Gänge">Secondi</button>
+            <button class="menu-tab" data-cat="dolci"    data-it="Dolci"     data-de="Desserts">Dolci</button>
+        </div>
+
+        <div class="menu-grid reveal">
+
+            <!-- ANTIPASTI -->
+            <div class="menu-cat active" data-cat="antipasti">
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Bruschetta al Tartufo" data-de="Bruschetta mit Trüffel">Bruschetta al Tartufo</span>
+                        <span class="menu-item-price">€ 8</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Pane toscano abbrustolito con olio, aglio e tartufo nero della Maremma" data-de="Geröstetes toskanisches Brot mit Öl, Knoblauch und schwarzem Maremma-Trüffel">Pane toscano abbrustolito con olio, aglio e tartufo nero della Maremma</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Tagliere Maremmano" data-de="Maremma-Platte">Tagliere Maremmano</span>
+                        <span class="menu-item-price">€ 14</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Salumi del territorio — lardo, cinghiale, finocchiona — con pecorino e miele di corbezzolo" data-de="Regionale Wurstwaren — Lardo, Wildschwein, Finocchiona — mit Pecorino und Erdbeerbaumhonig">Salumi del territorio — lardo, cinghiale, finocchiona — con pecorino e miele di corbezzolo</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Crostini Neri Toscani" data-de="Toskanische Schwarze Crostini">Crostini Neri Toscani</span>
+                        <span class="menu-item-price">€ 7</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Paté di fegatini con capperi e acciughe, su crostini di pane sciocco" data-de="Hühnerleber-Pastete mit Kapern und Sardellen auf toskanischem Brot">Paté di fegatini con capperi e acciughe, su crostini di pane sciocco</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Pappa al Pomodoro" data-de="Pappa al Pomodoro">Pappa al Pomodoro</span>
+                        <span class="menu-item-price">€ 9</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Classico toscano con pomodoro fresco, basilico e olio extravergine di Grosseto <span class='menu-badge'>vegetariano</span>" data-de="Toskanischer Klassiker mit frischen Tomaten, Basilikum und nativem Olivenöl aus Grosseto <span class='menu-badge'>vegetarisch</span>">Classico toscano con pomodoro fresco, basilico e olio extravergine di Grosseto <span class="menu-badge">vegetariano</span></p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Polpette di Cinghiale" data-de="Wildschweinfleischbällchen">Polpette di Cinghiale</span>
+                        <span class="menu-item-price">€ 11</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Polpettine di cinghiale maremmano al sugo, con pane casareccio" data-de="Wildschweinfleischbällchen aus der Maremma in Tomatensoße mit Hausbrot">Polpettine di cinghiale maremmano al sugo, con pane casareccio</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Ribollita dell'Orto" data-de="Gemüseeintopf vom Garten">Ribollita dell'Orto</span>
+                        <span class="menu-item-price">€ 10</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Zuppa di cavolo nero, fagioli e pane raffermo — il sapore della tradizione <span class='menu-badge'>vegan</span>" data-de="Suppe aus schwarzem Kohl, Bohnen und altem Brot — der Geschmack der Tradition <span class='menu-badge'>vegan</span>">Zuppa di cavolo nero, fagioli e pane raffermo — il sapore della tradizione <span class="menu-badge">vegan</span></p>
+                </div>
+            </div>
+
+            <!-- PIZZA -->
+            <div class="menu-cat" data-cat="pizza">
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name">Margherita</span>
+                        <span class="menu-item-price">€ 8</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Pomodoro San Marzano, fior di latte, basilico fresco" data-de="San-Marzano-Tomate, Fior di Latte, frisches Basilikum">Pomodoro San Marzano, fior di latte, basilico fresco</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Del Bosco" data-de="Wald-Pizza">Del Bosco</span>
+                        <span class="menu-item-price">€ 14</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Fior di latte, funghi porcini, tartufo nero, scamorza affumicata <span class='menu-badge'>specialità</span>" data-de="Fior di Latte, Steinpilze, schwarzer Trüffel, Scamorza affumicata <span class='menu-badge'>Spezialität</span>">Fior di latte, funghi porcini, tartufo nero, scamorza affumicata <span class="menu-badge">specialità</span></p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Maremmana" data-de="Maremma-Pizza">Maremmana</span>
+                        <span class="menu-item-price">€ 13</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Pomodoro, salsiccia di cinghiale, cipolla di Tropea, pecorino stagionato" data-de="Tomate, Wildschweinsalami, Tropea-Zwiebel, gereifter Pecorino">Pomodoro, salsiccia di cinghiale, cipolla di Tropea, pecorino stagionato</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Quattro Stagioni" data-de="Vier Jahreszeiten">Quattro Stagioni</span>
+                        <span class="menu-item-price">€ 13</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Pomodoro, mozzarella, prosciutto, funghi, carciofi, olive" data-de="Tomate, Mozzarella, Schinken, Pilze, Artischocken, Oliven">Pomodoro, mozzarella, prosciutto, funghi, carciofi, olive</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Capricciosa" data-de="Capricciosa">Capricciosa</span>
+                        <span class="menu-item-price">€ 13</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Pomodoro, mozzarella, prosciutto cotto, funghi, carciofini sott'olio, olive nere" data-de="Tomate, Mozzarella, Kochschinken, Pilze, eingelegte Artischocken, schwarze Oliven">Pomodoro, mozzarella, prosciutto cotto, funghi, carciofini, olive nere</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Diavola" data-de="Diavola (scharf)">Diavola</span>
+                        <span class="menu-item-price">€ 12</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Pomodoro, mozzarella, salame piccante, origano, peperoncino fresco" data-de="Tomate, Mozzarella, scharfe Salami, Oregano, frische Chili">Pomodoro, mozzarella, salame piccante, origano, peperoncino fresco</p>
+                </div>
+                <p class="menu-note" data-it="Tutte le pizze sono disponibili anche senza glutine su richiesta" data-de="Alle Pizzen sind auf Wunsch auch glutenfrei erhältlich">Tutte le pizze sono disponibili anche senza glutine su richiesta</p>
+            </div>
+
+            <!-- PRIMI -->
+            <div class="menu-cat" data-cat="primi">
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Pici al Ragù di Cinghiale" data-de="Pici mit Wildschweinsauce">Pici al Ragù di Cinghiale</span>
+                        <span class="menu-item-price">€ 15</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Pasta fresca toscana tirata a mano, con ragù di cinghiale maremmano e pecorino grattugiato <span class='menu-badge'>specialità</span>" data-de="Frisch handgezogene toskanische Pasta mit Maremma-Wildschwein-Ragù und geriebenem Pecorino <span class='menu-badge'>Spezialität</span>">Pasta fresca toscana tirata a mano, ragù di cinghiale maremmano, pecorino <span class="menu-badge">specialità</span></p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Pici Cacio e Pepe" data-de="Pici Cacio e Pepe">Pici Cacio e Pepe</span>
+                        <span class="menu-item-price">€ 13</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Con pecorino maremmano DOP e pepe nero macinato fresco <span class='menu-badge'>vegetariano</span>" data-de="Mit maremmischem Pecorino DOP und frisch gemahlenem schwarzen Pfeffer <span class='menu-badge'>vegetarisch</span>">Con pecorino maremmano DOP e pepe nero macinato fresco <span class="menu-badge">vegetariano</span></p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Tagliatelle al Tartufo" data-de="Tagliatelle mit Trüffel">Tagliatelle al Tartufo</span>
+                        <span class="menu-item-price">€ 17</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Pasta all'uovo fatta in casa, burro di malga, tartufo nero estivo o bianco (a seconda della stagione)" data-de="Hausgemachte Eiernudeln, Almenbutter, schwarzer Sommertrüffel oder weißer Trüffel (je nach Saison)">Pasta all'uovo fatta in casa, burro di malga, tartufo della stagione</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Zuppa di Farro e Fagioli" data-de="Dinkel-Bohnen-Suppe">Zuppa di Farro e Fagioli</span>
+                        <span class="menu-item-price">€ 11</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Farro della Garfagnana, fagioli borlotti, rosmarino e olio nuovo extravergine <span class='menu-badge'>vegan</span>" data-de="Garfagnana-Dinkel, Borlotti-Bohnen, Rosmarin und frisches natives Olivenöl <span class='menu-badge'>vegan</span>">Farro della Garfagnana, fagioli borlotti, rosmarino, olio nuovo <span class="menu-badge">vegan</span></p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Acquacotta Maremmana" data-de="Acquacotta Maremmana">Acquacotta Maremmana</span>
+                        <span class="menu-item-price">€ 12</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Zuppa povera di verdure con uovo in camicia, crostini e pecorino — ricetta autentica della pastorizia" data-de="Rustikale Gemüsesuppe mit pochiertem Ei, Crostini und Pecorino — authentisches Hirtenrezept">Zuppa di verdure con uovo in camicia, crostini e pecorino — ricetta autentica</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Spaghetti allo Scoglio" data-de="Meeresfrüchte-Spaghetti">Spaghetti allo Scoglio</span>
+                        <span class="menu-item-price">€ 18</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Cozze, vongole, gamberi e cannolicchi con pomodorino e bottarga di muggine" data-de="Muscheln, Venusmuscheln, Garnelen und Schwertmuscheln mit Kirschtomaten und Meeräsche-Bottarga">Cozze, vongole, gamberi, cannolicchi, pomodorino e bottarga</p>
+                </div>
+            </div>
+
+            <!-- SECONDI -->
+            <div class="menu-cat" data-cat="secondi">
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Bistecca di Chianina" data-de="Chianina-Steak">Bistecca di Chianina</span>
+                        <span class="menu-item-price">€ 6,5/hg</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Carne chianina IGP alla brace di legna, minimo 1 kg per due. Servita al sangue secondo tradizione" data-de="IGP Chianina-Fleisch auf Holzkohle gegrillt, mindestens 1 kg für zwei. Traditionell blutig serviert">Chianina IGP alla brace, minimo 1 kg — per due. Servita al sangue</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Cinghiale in Umido" data-de="Geschmortes Wildschwein">Cinghiale in Umido</span>
+                        <span class="menu-item-price">€ 17</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Spezzatino di cinghiale maremmano stufato nel vino rosso con olive, ginepro e salvia" data-de="Maremmaner Wildschwein-Ragù in Rotwein geschmort mit Oliven, Wacholder und Salbei">Cinghiale maremmano nel vino rosso, olive, ginepro e salvia</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Tagliata al Rosmarino" data-de="Tagliata mit Rosmarin">Tagliata al Rosmarino</span>
+                        <span class="menu-item-price">€ 20</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Controfiletto di manzo locale, rucola, grana e riduzione di aceto balsamico" data-de="Lokales Rinderfilet, Rucola, Grana und Balsamicoessig-Reduktion">Controfiletto locale, rucola, grana e riduzione balsamica</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Baccalà con Ceci" data-de="Kabeljau mit Kichererbsen">Baccalà con Ceci</span>
+                        <span class="menu-item-price">€ 16</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Baccalà mantecato su crema di ceci, rosmarino e olio extravergine della Maremma" data-de="Aufgeschlagener Kabeljau auf Kichererbsencreme, Rosmarin und Maremma-Olivenöl">Baccalà mantecato, crema di ceci, rosmarino, olio della Maremma</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Grigliata Mista" data-de="Gemischter Grill">Grigliata Mista</span>
+                        <span class="menu-item-price">€ 22</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Salsiccia di cinghiale, spiedino di agnello e costine marinate, con contorno di fagioli all'uccelletto" data-de="Wildschweinsalami, Lammspieß und marinierte Rippchen, mit Fagioli all'uccelletto">Salsiccia di cinghiale, agnello, costine marinate — fagioli all'uccelletto</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Pecora alla Maremmana" data-de="Maremma-Schaf">Pecora alla Maremmana</span>
+                        <span class="menu-item-price">€ 15</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Stracotto di pecora con pomodoro, alloro e peperoncino — il piatto della tradizione pastorale" data-de="Geschmortes Schaf mit Tomaten, Lorbeer und Chili — das Gericht der Hirtenüberlieferung">Stracotto di pecora al pomodoro, alloro e peperoncino</p>
+                </div>
+            </div>
+
+            <!-- DOLCI -->
+            <div class="menu-cat" data-cat="dolci">
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Tiramisù della Casa" data-de="Hausgemachtes Tiramisù">Tiramisù della Casa</span>
+                        <span class="menu-item-price">€ 6</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="La nostra ricetta con mascarpone fresco, savoiardi e caffè artigianale — il dolce più amato dai nostri ospiti <span class='menu-badge'>fatto in casa</span>" data-de="Unser Rezept mit frischem Mascarpone, Löffelbiskuits und handwerklichem Kaffee — das Lieblingsgebäck unserer Gäste <span class='menu-badge'>hausgemacht</span>">Mascarpone fresco, savoiardi e caffè artigianale <span class="menu-badge">fatto in casa</span></p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Cantucci e Vin Santo" data-de="Cantucci mit Vin Santo">Cantucci e Vin Santo</span>
+                        <span class="menu-item-price">€ 7</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Biscotti alle mandorle toscani da inzuppare nel Vin Santo del Chianti Classico" data-de="Toskanische Mandelkekse zum Eintauchen in den Vin Santo del Chianti Classico">Biscotti toscani alle mandorle con Vin Santo del Chianti Classico</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Panna Cotta ai Frutti di Bosco" data-de="Panna Cotta mit Waldbeeren">Panna Cotta ai Frutti di Bosco</span>
+                        <span class="menu-item-price">€ 6</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Cremosa e leggera, con coulis di frutti di bosco freschi e menta" data-de="Cremig und leicht, mit Waldbeer-Coulis und frischer Minze">Cremosa e leggera, coulis di frutti di bosco freschi e menta</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Torta della Nonna" data-de="Torta della Nonna">Torta della Nonna</span>
+                        <span class="menu-item-price">€ 6</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Frolla ripiena di crema pasticcera e pinoli — la ricetta di Yvonne" data-de="Mürbeteig gefüllt mit Konditorcreme und Pinienkernen — Yvonnes Rezept">Frolla, crema pasticcera e pinoli — la ricetta di Yvonne</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Gelato Artigianale" data-de="Handgemachtes Eis">Gelato Artigianale</span>
+                        <span class="menu-item-price">€ 5</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Selezione di gusti artigianali locali — chiedi al cameriere i gusti del giorno" data-de="Auswahl an lokalen handwerklichen Eissorten — fragen Sie den Kellner nach den Tagessorten">Gusti artigianali locali — chiedi i gusti del giorno</p>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-head">
+                        <span class="menu-item-name" data-it="Semifreddo al Miele di Castagno" data-de="Semifreddo mit Kastanienhonig">Semifreddo al Miele di Castagno</span>
+                        <span class="menu-item-price">€ 7</span>
+                    </div>
+                    <p class="menu-item-desc" data-it="Semifreddo cremoso con miele di castagno maremmano e croccante di nocciole" data-de="Cremiges Semifreddo mit maremmischem Kastanienhonig und knusprigen Haselnüssen">Semifreddo con miele di castagno e croccante di nocciole</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── BIRRE BAVARESI ── -->
+<section class="birre" id="birre">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="section-pre" data-it="La nostra selezione" data-de="Unsere Auswahl">La nostra selezione</p>
+            <h2 class="section-title" data-it="Birre Bavaresi" data-de="Bayerische Biere">Birre Bavaresi</h2>
+            <p class="section-sub" data-it="Una selezione d'eccellenza di birre artigianali bavaresi alla spina — l'incontro tra Toscana e Baviera" data-de="Eine exzellente Auswahl bayerischer Handwerksbiere vom Fass — das Treffen zwischen Toskana und Bayern">Una selezione d'eccellenza di birre artigianali bavaresi — l'incontro tra Toscana e Baviera</p>
+        </div>
+        <div class="birre-grid reveal">
+            <div class="birra-card">
+                <div class="birra-name">Weizen</div>
+                <span class="birra-style" data-it="Birra di Frumento" data-de="Weizenbier">Birra di Frumento</span>
+                <p class="birra-desc" data-it="Fresca e fruttata, con note di banana e chiodi di garofano. Ideale con il pesce e i piatti leggeri" data-de="Frisch und fruchtig, mit Noten von Banane und Nelke. Ideal zu Fisch und leichten Gerichten">Fresca e fruttata, note di banana e chiodi di garofano</p>
+                <div class="birra-price">€ 5</div>
+            </div>
+            <div class="birra-card">
+                <div class="birra-name">Märzen</div>
+                <span class="birra-style" data-it="Lager Ambrata" data-de="Amberfarbenes Lagerbier">Lager Ambrata</span>
+                <p class="birra-desc" data-it="Corpo equilibrato, malto tostato dolce e luppolo fine. Perfetta con la carne arrosto e la selvaggina" data-de="Ausgewogener Körper, süßes geröstetes Malz und feiner Hopfen. Perfekt zu Braten und Wild">Corpo equilibrato, malto dolce, luppolo fine — ottima con la carne</p>
+                <div class="birra-price">€ 5</div>
+            </div>
+            <div class="birra-card">
+                <div class="birra-name">Dunkel</div>
+                <span class="birra-style" data-it="Lager Scura" data-de="Dunkles Lagerbier">Lager Scura</span>
+                <p class="birra-desc" data-it="Profonda e avvolgente, sentori di caramello, cioccolato fondente e caffè. La nostra preferita con i dolci" data-de="Tiefgründig und umhüllend, mit Karamell-, Zartbitterschokoladen- und Kaffeenoten. Unser Favorit zu Desserts">Sentori di caramello, cioccolato fondente e caffè</p>
+                <div class="birra-price">€ 5</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── EVENTI ── -->
+<section class="eventi" id="eventi">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="section-pre" data-it="Cosa succede da noi" data-de="Was bei uns passiert">Cosa succede da noi</p>
+            <h2 class="section-title" data-it="Eventi & Serate" data-de="Events & Abende">Eventi & Serate</h2>
+            <p class="section-sub" data-it="Ogni visita è un'occasione speciale. Musica, sapori e convivialità nel cuore della Maremma" data-de="Jeder Besuch ist ein besonderer Anlass. Musik, Aromen und Geselligkeit im Herzen der Maremma">Ogni visita è un'occasione speciale — musica, sapori e convivialità</p>
+        </div>
+        <div class="eventi-grid">
+            <div class="evento-card reveal">
+                <span class="evento-icon">🎸</span>
+                <span class="evento-when" data-it="Ogni Venerdì Sera · Tutto l'Anno" data-de="Jeden Freitagabend · Ganzjährig">Ogni Venerdì Sera · Tutto l'Anno</span>
+                <h3 class="evento-title" data-it="Musica Live" data-de="Live-Musik">Musica Live</h3>
+                <p class="evento-desc" data-it="Ogni venerdì sera la nostra sala si anima con musica dal vivo. Blues, folk toscano, jazz e acustico — un'atmosfera unica tra vino e buona cucina." data-de="Jeden Freitagabend belebt sich unser Saal mit Live-Musik. Blues, toskanischer Folk, Jazz und Akustik — eine einzigartige Atmosphäre zwischen Wein und guter Küche.">Ogni venerdì sera la nostra sala si anima con musica dal vivo. Blues, folk toscano, jazz e acustico — atmosfera unica tra vino e cucina.</p>
+            </div>
+            <div class="evento-card reveal reveal-delay-1">
+                <span class="evento-icon">🎵</span>
+                <span class="evento-when" data-it="Martedì in Estate" data-de="Dienstags im Sommer">Martedì in Estate</span>
+                <h3 class="evento-title" data-it="Serate Estive" data-de="Sommerabende">Serate Estive</h3>
+                <p class="evento-desc" data-it="Durante l'estate aggiungiamo una seconda serata di musica live ogni martedì. Aperitivi in terrazza con vista sulla Maremma e concerto sotto le stelle." data-de="Im Sommer fügen wir jeden Dienstag einen zweiten Live-Musik-Abend hinzu. Aperitivi auf der Terrasse mit Blick auf die Maremma und Konzert unter dem Sternenhimmel.">In estate seconda serata il martedì: aperitivi in terrazza panoramica e concerto sotto le stelle della Maremma.</p>
+            </div>
+            <div class="evento-card reveal reveal-delay-2">
+                <span class="evento-icon">🍺</span>
+                <span class="evento-when" data-it="Autunno · Ottobre" data-de="Herbst · Oktober">Autunno · Ottobre</span>
+                <h3 class="evento-title" data-it="Oktoberfest Maremmano" data-de="Maremmaner Oktoberfest">Oktoberfest Maremmano</h3>
+                <p class="evento-desc" data-it="La nostra versione toscana dell'Oktoberfest: birre bavaresi in abbondanza, piatti della tradizione bavarese e maremmana, musica, giochi e tanto divertimento per tutta la famiglia." data-de="Unsere toskanische Version des Oktoberfests: bayerische Biere im Überfluss, bayerische und maremmische Traditionsgerichte, Musik, Spiele und viel Spaß für die ganze Familie.">La nostra versione toscana: birre bavaresi, piatti tipici, musica e giochi per tutta la famiglia.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── ORARI ── -->
+<section class="orari" id="orari">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="section-pre" data-it="Quando trovarci" data-de="Wann Sie uns finden">Quando trovarci</p>
+            <h2 class="section-title" data-it="Orari di Apertura" data-de="Öffnungszeiten">Orari di Apertura</h2>
+        </div>
+        <div class="orari-inner">
+            <div class="reveal">
+                <table class="orari-table">
+                    <tr>
+                        <td data-it="Lunedì" data-de="Montag">Lunedì</td>
+                        <td>11:30 – 22:30</td>
+                    </tr>
+                    <tr>
+                        <td data-it="Martedì" data-de="Dienstag">Martedì</td>
+                        <td>11:30 – 22:30</td>
+                    </tr>
+                    <tr>
+                        <td data-it="Mercoledì" data-de="Mittwoch">Mercoledì</td>
+                        <td>11:30 – 22:30</td>
+                    </tr>
+                    <tr>
+                        <td data-it="Giovedì" data-de="Donnerstag">Giovedì</td>
+                        <td>11:30 – 22:30</td>
+                    </tr>
+                    <tr>
+                        <td data-it="Venerdì" data-de="Freitag">Venerdì</td>
+                        <td>11:30 – 22:30</td>
+                    </tr>
+                    <tr>
+                        <td data-it="Sabato" data-de="Samstag">Sabato</td>
+                        <td>11:30 – 22:30</td>
+                    </tr>
+                    <tr>
+                        <td data-it="Domenica" data-de="Sonntag">Domenica</td>
+                        <td>11:30 – 22:30</td>
+                    </tr>
+                </table>
+                <div class="orari-features">
+                    <div class="orari-feature" data-it="Cucina aperta a pranzo e cena" data-de="Küche zu Mittag- und Abendessen geöffnet">Cucina aperta a pranzo e cena</div>
+                    <div class="orari-feature" data-it="Prenotazione consigliata nei weekend" data-de="Reservierung am Wochenende empfohlen">Prenotazione consigliata nei weekend</div>
+                    <div class="orari-feature" data-it="Disponibile asporto e consegna" data-de="Abholung und Lieferung verfügbar">Disponibile asporto e consegna</div>
+                    <div class="orari-feature" data-it="WiFi gratuito per gli ospiti" data-de="Kostenloses WLAN für Gäste">WiFi gratuito per gli ospiti</div>
+                    <div class="orari-feature" data-it="Seggioloni disponibili per i bambini" data-de="Hochstühle für Kinder vorhanden">Seggioloni disponibili per i bambini</div>
+                    <div class="orari-feature" data-it="Opzioni vegetariane, vegane e senza glutine" data-de="Vegetarische, vegane und glutenfreie Optionen">Opzioni vegetariane, vegane e senza glutine</div>
+                </div>
+            </div>
+            <div class="orari-img reveal reveal-delay-1">
+                <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Terrazza panoramica Da Noi a Cana">
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CONTATTI ── -->
+<section class="contatti" id="contatti">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="section-pre" data-it="Vieni a trovarci" data-de="Besuchen Sie uns">Vieni a trovarci</p>
+            <h2 class="section-title" data-it="Contatti & Prenotazioni" data-de="Kontakt & Reservierung">Contatti & Prenotazioni</h2>
+            <p class="section-sub" data-it="Siamo a Cana, nel cuore della Maremma toscana. Vi aspettiamo!" data-de="Wir sind in Cana, im Herzen der toskanischen Maremma. Wir freuen uns auf Sie!">Siamo a Cana, nel cuore della Maremma toscana. Vi aspettiamo!</p>
+        </div>
+
+        <div class="contatti-grid">
+            <div class="contatti-info reveal">
+                <div class="contatto-item">
+                    <div class="contatto-icon">✦</div>
+                    <div>
+                        <p class="contatto-label" data-it="Indirizzo" data-de="Adresse">Indirizzo</p>
+                        <p class="contatto-value">Via Giuseppe Garibaldi 146<br>58053 Cana, Roccalbegna (GR)<br>Toscana, Italia</p>
+                    </div>
+                </div>
+                <div class="contatto-item">
+                    <div class="contatto-icon">✆</div>
+                    <div>
+                        <p class="contatto-label" data-it="Telefono" data-de="Telefon">Telefono</p>
+                        <p class="contatto-value">
+                            <a href="tel:+390564982199">+39 0564 982199</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="contatto-item">
+                    <div class="contatto-icon">📱</div>
+                    <div>
+                        <p class="contatto-label">WhatsApp</p>
+                        <p class="contatto-value">
+                            <a href="https://wa.me/393331183791">+39 333 1183791</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="contatto-item">
+                    <div class="contatto-icon">⌚</div>
+                    <div>
+                        <p class="contatto-label" data-it="Orari" data-de="Öffnungszeiten">Orari</p>
+                        <p class="contatto-value" data-it="Tutti i giorni<br>11:30 – 22:30" data-de="Täglich<br>11:30 – 22:30">Tutti i giorni<br>11:30 – 22:30</p>
+                    </div>
+                </div>
+                <div class="contatto-item">
+                    <div class="contatto-icon">✉</div>
+                    <div>
+                        <p class="contatto-label">Email</p>
+                        <p class="contatto-value">
+                            <a href="mailto:info@da-noi-a-cana.com">info@da-noi-a-cana.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contatti-form reveal reveal-delay-1" id="bookingForm">
+                <h3 data-it="Prenota un Tavolo" data-de="Tisch Reservieren">Prenota un Tavolo</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" name="name" id="name" data-placeholder-it="Nome e Cognome" data-placeholder-de="Vor- und Nachname" placeholder="Nome e Cognome" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" id="phone" data-placeholder-it="Telefono" data-placeholder-de="Telefon" placeholder="Telefono" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" id="email" data-placeholder-it="Indirizzo Email" data-placeholder-de="E-Mail-Adresse" placeholder="Indirizzo Email" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="date" name="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <select name="people" id="people" required>
+                            <option value="" data-it="N° persone" data-de="Personenzahl">N° persone</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7+" data-it="7 o più" data-de="7 oder mehr">7 o più</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" id="message" rows="3" data-placeholder-it="Note o richieste speciali (opzionale)" data-placeholder-de="Anmerkungen oder besondere Wünsche (optional)" placeholder="Note o richieste speciali (opzionale)"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" data-it="Invia Prenotazione" data-de="Reservierung Senden">Invia Prenotazione</button>
+                <div class="form-ok" id="formOk">
+                    <span data-it="Grazie! La tua prenotazione è stata inviata. Ti contatteremo a breve per la conferma." data-de="Danke! Ihre Reservierung wurde gesendet. Wir werden Sie bald zur Bestätigung kontaktieren.">Grazie! La tua prenotazione è stata inviata. Ti contatteremo a breve per la conferma.</span>
+                </div>
+            </form>
+        </div>
+
+        <!-- MAP -->
+        <div class="map-wrap reveal" style="margin-top:4rem;">
+            <iframe
+                class="map-embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.0!2d11.5167!3d42.7833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132a49d1f25e8e9b%3A0x0!2sDa+Noi+a+Cana%2C+Via+Giuseppe+Garibaldi+146%2C+58053+Cana!5e0!3m2!1sit!2sit!4v1"
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                title="Da Noi a Cana — Mappa">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <span class="script">Da Noi a Cana</span>
+    <p>
+        Via Giuseppe Garibaldi 146 · 58053 Cana, Roccalbegna (GR) · Toscana<br>
+        <a href="tel:+390564982199">+39 0564 982199</a> &nbsp;·&nbsp;
+        <a href="https://wa.me/393331183791">WhatsApp +39 333 1183791</a><br>
+        <span style="margin-top:0.5rem;display:inline-block;">© 2026 Da Noi a Cana · Helmut &amp; Yvonne</span>
+    </p>
+</footer>
+
+<script>
+    /* ── LANG SYSTEM ── */
+    let currentLang = 'it';
+
+    function setLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('.lang-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.lang === lang);
+        });
+
+        document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+            const val = el.getAttribute('data-' + lang);
+            if (val !== null) el.innerHTML = val;
+        });
+
+        // Placeholders
+        document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(el => {
+            el.placeholder = el.getAttribute('data-placeholder-' + lang);
+        });
+
+        // Menu tab labels
+        document.querySelectorAll('.menu-tab').forEach(btn => {
+            const v = btn.getAttribute('data-' + lang);
+            if (v) btn.textContent = v;
+        });
+    }
+
+    /* ── NAVBAR ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ── MOBILE MENU ── */
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks   = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        menuToggle.textContent = open ? '✕' : '☰';
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuToggle.textContent = '☰';
+        });
+    });
+
+    /* ── MENU TABS ── */
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const cat = tab.dataset.cat;
+            document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.menu-cat').forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            document.querySelector('.menu-cat[data-cat="' + cat + '"]').classList.add('active');
+        });
+    });
+
+    /* ── SCROLL REVEAL ── */
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('vis');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── FORM ── */
+    const form   = document.getElementById('bookingForm');
+    const formOk = document.getElementById('formOk');
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        formOk.classList.add('show');
+        form.reset();
+        setTimeout(() => formOk.classList.remove('show'), 7000);
+    });
+
+    /* ── MIN DATE ── */
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
